@@ -1,0 +1,19 @@
+parameters:
+    level: 8
+    paths:
+        - src
+    bootstrapFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+    excludePaths:
+        - vendor
+        - tests
+    phpVersion: 80000
+    checkMissingIterableValueType: false
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # WordPress globals are defined at runtime.
+        - '#Undefined variable: \$wpdb#'
+        - '#Function apply_filters.*#'
+        - '#Function do_action.*#'
+    scanFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php

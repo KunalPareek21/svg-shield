@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<ruleset name="SVG Shield">
+    <description>SVG Shield Coding Standards - WordPress Coding Standards with strict security rules.</description>
+
+    <!-- Scan these files/directories -->
+    <file>src/</file>
+    <file>svg-shield.php</file>
+    <file>uninstall.php</file>
+
+    <!-- Exclude generated/vendor files -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+
+    <!-- PHP version target -->
+    <config name="testVersion" value="8.0-"/>
+    <config name="minimum_supported_wp_version" value="6.0"/>
+
+    <!-- WordPress Coding Standards -->
+    <rule ref="WordPress">
+        <!-- Allow short ternary for modern PHP -->
+        <exclude name="WordPress.PHP.DisallowShortTernary"/>
+    </rule>
+
+    <!-- WordPress Extra rules -->
+    <rule ref="WordPress-Extra"/>
+
+    <!-- WordPress-Docs for docblock compliance -->
+    <rule ref="WordPress-Docs"/>
+
+    <!-- PHP Compatibility checks -->
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- Force short array syntax -->
+    <rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+
+    <!-- Disallow eval() - security requirement -->
+    <rule ref="Squiz.PHP.Eval"/>
+
+    <!-- Require strict types declaration -->
+    <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes" phpcs-only="true">
+        <properties>
+            <property name="spacesCountAroundEqualsSign" value="0"/>
+        </properties>
+    </rule>
+
+    <!-- Enforce strict comparisons -->
+    <rule ref="WordPress.PHP.StrictComparisons"/>
+    <rule ref="WordPress.PHP.StrictInArray"/>
+
+    <!-- Security rules -->
+    <rule ref="WordPress.Security.EscapeOutput"/>
+    <rule ref="WordPress.Security.NonceVerification"/>
+    <rule ref="WordPress.Security.ValidatedSanitizedInput"/>
+    <rule ref="WordPress.WP.PreparedSQL"/>
+
+    <!-- Line length -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="120"/>
+            <property name="absoluteLineLimit" value="150"/>
+        </properties>
+    </rule>
+</ruleset>
